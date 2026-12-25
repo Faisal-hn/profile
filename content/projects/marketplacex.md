@@ -4,7 +4,8 @@ year: "2023"
 tech: React, Node.js, Express, MongoDB, REST APIs
 repoUrl: https://github.com/Faisal-hn/olx-clone
 kind: project
-order: 4
+section: earlier
+order: 10
 ---
 
-Classifieds marketplace for buyers and sellers — listings, search, and a Node API.
+Classifieds marketplace for buyers and sellers, with listings, search and a Node API.

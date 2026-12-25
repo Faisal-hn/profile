@@ -5,16 +5,16 @@ export default function NotFound() {
   const site = getSite();
 
   return (
-    <div className="py-16 text-center">
-      <h1 className="text-2xl font-semibold tracking-tight">Page not found</h1>
-      <p className="mt-3 text-sm text-muted">
+    <div className="px-6 py-24 text-center">
+      <h1 className="text-4xl font-semibold tracking-[-0.03em]">Page not found</h1>
+      <p className="mt-3 text-muted">
         That page does not exist.
       </p>
       <Link
         href="/"
-        className="mt-6 inline-block text-sm text-muted hover:text-accent transition-colors"
+        className="mt-6 inline-block text-accent underline underline-offset-4"
       >
-        ← Back to {site.name}
+        Back to {site.name}
       </Link>
     </div>
   );

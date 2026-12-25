@@ -28,7 +28,7 @@ function MdxImage(props: ComponentPropsWithoutRef<"img">) {
     <img
       alt={alt}
       className={[
-        "rounded-md border border-border my-6 max-w-full h-auto",
+        "rounded-xl border border-border my-6 max-w-full h-auto",
         className,
       ]
         .filter(Boolean)

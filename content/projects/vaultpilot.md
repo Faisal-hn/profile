@@ -1,10 +1,12 @@
 ---
 name: VaultPilot
 year: "2026"
-tech: Python, FastMCP, MCP, Obsidian
+tech: Python, FastMCP
 repoUrl: https://github.com/Faisal-hn/vaultpilot
 kind: project
-order: 3
+section: agents
+visual: vault
+order: 2
 ---
 
-Obsidian-native MCP server for Cursor — search, capture, daily notes, and bug sessions against your vault.
+An MCP server that lets Claude and Cursor search and write my notes. It restricts file access, removes secrets and keeps an audit log.

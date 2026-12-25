@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { FadeIn } from "@/components/FadeIn";
+import { Page, formatDate } from "@/components/ui";
 import { getSite } from "@/lib/content/site";
 import { getAllPosts } from "@/lib/posts";
 
@@ -16,61 +17,50 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <div>
-      <FadeIn>
-        <h1 className="text-2xl font-semibold tracking-tight">Blog</h1>
-        <p className="mt-2 text-sm text-muted">
-          Notes on backend systems, auth, and performance.
-        </p>
-
-        {posts.length === 0 ? (
-          <p className="mt-10 text-sm text-muted">No posts yet.</p>
-        ) : (
-          <ul className="mt-8 divide-y divide-border">
-            {posts.map((post) => (
-              <li key={post.slug} className="py-5">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group block hover:text-accent transition-colors"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h2 className="text-base font-medium text-foreground group-hover:text-accent transition-colors">
-                      {post.title}
-                      {!post.published && (
-                        <span className="ml-2 text-xs font-normal text-muted">
-                          (draft)
-                        </span>
-                      )}
-                    </h2>
-                    <time
-                      dateTime={post.date}
-                      className="text-sm text-muted tabular-nums"
-                    >
-                      {formatDate(post.date)}
-                    </time>
-                  </div>
-                  <p className="mt-2 text-sm text-muted leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                  <p className="mt-2 text-xs text-muted">
-                    {post.tags.join(", ")}
-                    {post.tags.length > 0 ? " · " : ""}
-                    {post.readingTime}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </FadeIn>
-    </div>
+    <Page
+      title="Blog"
+      intro="Articles on building with agents, scaling and data integrity."
+    >
+      {posts.length === 0 ? (
+        <p className="text-muted">No posts yet.</p>
+      ) : (
+        <ul className="divide-y divide-border">
+          {posts.map((post) => (
+            <li
+              key={post.slug}
+              className="relative flex flex-col gap-x-6 gap-y-4 py-7 first:pt-0 sm:flex-row"
+            >
+              {post.cover && (
+                <Image
+                  src={post.cover.src}
+                  alt=""
+                  width={440}
+                  height={248}
+                  sizes="(min-width: 640px) 220px, 100vw"
+                  className="aspect-video w-full rounded-[10px] object-cover sm:w-[220px] sm:self-start"
+                />
+              )}
+              <div className="min-w-0 flex-1">
+                <h2 className="text-xl font-semibold leading-snug">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="transition-colors after:absolute after:inset-0 hover:text-accent"
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+                <p className="mt-1.5 text-muted">{post.excerpt}</p>
+                <p className="mt-2 text-[15px] text-faint">
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  {", "}
+                  {post.readingTime}
+                  {!post.published && ", draft"}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Page>
   );
-}
-
-function formatDate(date: string): string {
-  return new Date(date + "T00:00:00").toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
 }

@@ -1,23 +1,26 @@
 import type { Experience } from "@/lib/content/experience";
+import { panel } from "./ui";
 
 export function ExperienceEntry({ role }: { role: Experience }) {
   return (
-    <article className="py-8 border-b border-border last:border-0">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 className="text-base font-medium text-foreground">
-          {role.role} · {role.company}
-        </h2>
-        <span className="text-sm text-muted tabular-nums whitespace-nowrap">
-          {role.start} – {role.end}
+    <article className={`${panel} px-[clamp(20px,3.4vw,36px)] py-8`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">{role.company}</h2>
+        <span className="text-muted">
+          {role.start} to {role.end === "Present" ? "now" : role.end}
         </span>
       </div>
-      <p className="mt-1 text-sm text-muted">{role.location}</p>
-      <ul className="mt-4 space-y-2 text-sm text-foreground leading-relaxed list-disc pl-5">
+      <p className="text-muted">
+        {role.role}, {role.location}
+      </p>
+      <ul className="mt-5 list-disc space-y-3 pl-5 marker:text-strong">
         {role.bullets.map((bullet) => (
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-muted">{role.tech}</p>
+      <p className="mt-6 border-t border-border pt-5 text-[15px] text-faint">
+        {role.tech}
+      </p>
     </article>
   );
 }

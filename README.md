@@ -94,6 +94,16 @@ published: false
 | `false` | Hidden |
 | `true` | Live on `/blog` |
 
+Add `featured: true` to show a post as the large homepage card. If it is still unpublished, the card says "coming soon" and does not link.
+
+### Project fields
+
+| Field | Use |
+|-------|-----|
+| `section` | Homepage section: `agents`, `process`, `backend` or `earlier` |
+| `visual` | Drawing on the card; names are in `components/visuals.tsx` |
+| `order` | Position, lowest first |
+
 ### Update an existing post or page
 
 Edit the note under `Website/`, then sync → commit → push. No extra republish step.
@@ -103,7 +113,9 @@ Edit the note under `Website/`, then sync → commit → push. No extra republis
 | Edit… | Path |
 |-------|------|
 | Name, tagline, bio, links | `Website/site.md` |
-| Skills / exploring | `Website/skills.md` |
+| Homepage headline and intro | `Website/site.md` (`headline`, `intro`; words in `[brackets]` get a box) |
+| Tech stack | `Website/skills.md` (`area` picks the card) |
+| Learning now | `Website/learning.md` |
 | Experience | `Website/experience/` |
 | Projects | `Website/projects/` |
 | Education | `Website/education/` |
@@ -149,3 +161,11 @@ Vercel builds from `./content`.
 ## License
 
 Personal portfolio — all rights reserved.
+
+## Resume
+
+Edit `resume/resume.html`, then rebuild `public/resume.pdf`. Keep it to one page.
+
+```bash
+google-chrome --headless --no-pdf-header-footer --print-to-pdf="$PWD/public/resume.pdf" "file://$PWD/resume/resume.html"
+```

@@ -1,9 +1,12 @@
 ---
 name: Faisal Hassan
-role: Software Engineer
-currently: Software Engineer
-tagline: I build backend systems that stay reliable when traffic and complexity grow.
-contactBlurb: Open to backend roles and interesting systems problems — happy to talk.
+role: AI-Native Software Engineer
+currently: Software Engineer at Tracxn
+# Words in [brackets] get a highlighted box on the homepage.
+headline: "I'm an [AI-native] software engineer."
+intro: "I work with AI agents, MCP servers and the backend systems behind them. In 3 years at Tracxn, I've built OAuth2, enterprise SSO and payment systems, and helped build the authorization that connects assistants like Claude and Perplexity to its data."
+tagline: Software engineer working on AI agents, MCP servers and the backend systems behind them.
+contactBlurb: Open to AI engineering and backend roles. Happy to talk.
 email: faisal.hassan1831@gmail.com
 location: Bangalore, India
 github: https://github.com/faisal-hn
@@ -12,4 +15,6 @@ leetcode: https://leetcode.com/u/Faisal_/
 resume: /resume
 ---
 
-I'm a backend engineer focused on authentication, payments, and event-driven infrastructure. At Tracxn I work on OAuth2/OIDC, multi-gateway billing, and high-availability data systems — usually Java, Spring Boot, Redis, Kafka, and MySQL.
+I'm a software engineer with 3 years at Tracxn, where I work on identity, payments and data infrastructure, usually in Java, Spring Boot, Redis, Kafka and MySQL. More recently I helped build the authorization that connects AI assistants to Tracxn's data over MCP.
+
+I build with coding agents: I agree the spec, the agent does the work in small steps, and I review what ships.

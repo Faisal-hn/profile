@@ -1,50 +1,34 @@
 import type { Metadata } from "next";
-import { FadeIn } from "@/components/FadeIn";
 import { ProjectEntry } from "@/components/ProjectEntry";
-import {
-  getFeaturedHighlights,
-  getPortfolioProjects,
-} from "@/lib/content/projects";
+import { Page, PageHeading } from "@/components/ui";
+import { getProjectsBySection } from "@/lib/content/projects";
 import { getSite } from "@/lib/content/site";
 
 export function generateMetadata(): Metadata {
   const site = getSite();
   return {
     title: "Projects",
-    description: `Projects — ${site.name}`,
+    description: `Projects by ${site.name}`,
   };
 }
 
+const groups = [
+  { title: "AI agents", sections: ["agents", "process"] },
+  { title: "Backend systems at Tracxn", sections: ["backend"] },
+  { title: "Earlier projects", sections: ["earlier"] },
+] as const;
+
 export default function ProjectsPage() {
-  const featuredHighlights = getFeaturedHighlights();
-  const portfolioProjects = getPortfolioProjects();
-
   return (
-    <div>
-      <FadeIn>
-        <h1 className="text-2xl font-semibold tracking-tight">Projects</h1>
-        <p className="mt-2 text-sm text-muted leading-relaxed">
-          Selected production work and personal builds.
-        </p>
-
-        <h2 className="mt-10 text-sm font-medium uppercase tracking-wide text-muted">
-          At work
-        </h2>
-        <div className="mt-2">
-          {featuredHighlights.map((project) => (
-            <ProjectEntry key={project.name} project={project} hideYear />
-          ))}
-        </div>
-
-        <h2 className="mt-12 text-sm font-medium uppercase tracking-wide text-muted">
-          Personal
-        </h2>
-        <div className="mt-2">
-          {portfolioProjects.map((project) => (
+    <Page title="Projects" intro="Production work and personal builds.">
+      {groups.map((group) => (
+        <section key={group.title} className="mb-14">
+          <PageHeading>{group.title}</PageHeading>
+          {group.sections.flatMap(getProjectsBySection).map((project) => (
             <ProjectEntry key={project.name} project={project} />
           ))}
-        </div>
-      </FadeIn>
-    </div>
+        </section>
+      ))}
+    </Page>
   );
 }

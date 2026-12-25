@@ -1,81 +1,35 @@
-import { ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/content/projects";
+import { textLink } from "./ui";
 
-type Props = {
-  project: Project;
-  /** Home teaser: name, year, one-line description only */
-  compact?: boolean;
-  /** Hide year (e.g. work highlights on home) */
-  hideYear?: boolean;
-};
-
-export function ProjectEntry({
-  project,
-  compact = false,
-  hideYear = false,
-}: Props) {
-  if (compact) {
-    return (
-      <article className="py-4 border-b border-border last:border-0">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-base font-medium text-foreground">{project.name}</h3>
-          {!hideYear && (
-            <span className="text-sm text-muted tabular-nums">{project.year}</span>
-          )}
-        </div>
-        <p className="mt-1.5 text-sm text-muted leading-relaxed">
-          {project.description}
-        </p>
-      </article>
-    );
-  }
+export function ProjectEntry({ project }: { project: Project }) {
+  const links = [
+    { label: "View on GitHub", href: project.repoUrl },
+    { label: "Open live site", href: project.liveUrl },
+  ];
 
   return (
-    <article className="py-6 border-b border-border last:border-0">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-base font-medium text-foreground">{project.name}</h3>
-        {!hideYear && (
-          <span className="text-sm text-muted tabular-nums">{project.year}</span>
-        )}
+    <article className="border-t border-border py-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h3 className="text-xl font-semibold leading-snug">{project.name}</h3>
+        <span className="text-[15px] text-muted">{project.year}</span>
       </div>
-
-      <p className="mt-2 text-sm text-foreground leading-relaxed">
-        {project.description}
+      <p className="mt-2 text-muted">
+        {project.description} {project.outcome}
       </p>
-
-      {project.outcome && (
-        <p className="mt-2 text-sm text-muted leading-relaxed">
-          {project.outcome}
-        </p>
-      )}
-
-      <p className="mt-2 text-sm text-muted">{project.tech}</p>
-
-      {(project.repoUrl || project.liveUrl) && (
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {project.repoUrl && (
+      <p className="mt-2 text-[15px] text-faint">{project.tech}</p>
+      {links.map(
+        ({ label, href }) =>
+          href && (
             <a
-              href={project.repoUrl}
+              key={label}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-muted hover:text-accent transition-colors"
+              className={`mr-5 mt-3 inline-block text-base ${textLink}`}
             >
-              GitHub
-              <ExternalLink size={12} strokeWidth={1.5} />
+              {label}
             </a>
-          )}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-muted hover:text-accent transition-colors"
-            >
-              Live
-              <ExternalLink size={12} strokeWidth={1.5} />
-            </a>
-          )}
-        </div>
+          ),
       )}
     </article>
   );

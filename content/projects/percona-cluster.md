@@ -1,11 +1,13 @@
 ---
-name: Percona XtraDB Cluster Migration
-year: 2024–Present
+name: High-availability MySQL cluster
+year: "2024–Present"
 tech: MySQL, Percona XtraDB Cluster, ProxySQL
-outcome: "Reached ~99.9% availability with room to scale reads horizontally, and removed the risk of one MySQL node taking production down."
+outcome: "Reads can scale horizontally, and one failed node no longer takes production down."
 featured: true
 kind: highlight
-order: 3
+section: backend
+visual: cluster
+order: 7
 ---
 
-HA MySQL cluster behind ProxySQL for production reads and failover.
+Led the migration from a single server to a three-node cluster with about 99.9% availability.

@@ -8,6 +8,10 @@ import {
   requireString,
 } from "./utils";
 
+export type ProjectSection = "agents" | "process" | "backend" | "earlier";
+
+const SECTIONS: ProjectSection[] = ["agents", "process", "backend", "earlier"];
+
 export type Project = {
   name: string;
   description: string;
@@ -19,6 +23,9 @@ export type Project = {
   liveUrl?: string;
   featured?: boolean;
   kind?: "project" | "highlight";
+  section: ProjectSection;
+  /** Drawing shown on the homepage card; see components/visuals.tsx. */
+  visual?: string;
   order: number;
 };
 
@@ -42,6 +49,9 @@ function parseProjectFile(fullPath: string): Project {
     liveUrl: optionalString(data.liveUrl),
     featured: Boolean(data.featured),
     kind,
+    section:
+      SECTIONS.find((section) => section === data.section) ?? "earlier",
+    visual: optionalString(data.visual),
     order: typeof data.order === "number" ? data.order : 999,
   };
 }
@@ -53,10 +63,6 @@ export function getProjects(): Project[] {
     .sort((a, b) => a.order - b.order);
 }
 
-export function getFeaturedHighlights(): Project[] {
-  return getProjects().filter((p) => p.featured && p.kind === "highlight");
-}
-
-export function getPortfolioProjects(): Project[] {
-  return getProjects().filter((p) => p.kind === "project");
+export function getProjectsBySection(section: ProjectSection): Project[] {
+  return getProjects().filter((project) => project.section === section);
 }

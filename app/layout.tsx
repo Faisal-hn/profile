@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { getSite } from "@/lib/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-sans",
-  display: "swap",
-});
 
 const site = getSite();
 const siteUrl = getSiteUrl();
@@ -51,14 +44,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${ibmPlexSans.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${GeistSans.variable} font-sans antialiased bg-background text-foreground`}
       >
         <ThemeProvider>
-          <div className="mx-auto min-h-screen max-w-2xl px-6 py-8 sm:py-12">
-            <Header />
-            <main>{children}</main>
-            <Footer />
-          </div>
+          <Header />
+          <main>{children}</main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

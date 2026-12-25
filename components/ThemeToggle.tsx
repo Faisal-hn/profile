@@ -14,7 +14,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <span className="inline-block h-4 w-4" aria-hidden="true" />
+      <span className="inline-block h-10 w-10" aria-hidden="true" />
     );
   }
 
@@ -24,10 +24,10 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="text-muted hover:text-accent transition-colors"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:text-foreground"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {isDark ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
+      {isDark ? <Sun size={19} strokeWidth={1.5} /> : <Moon size={19} strokeWidth={1.5} />}
     </button>
   );
 }

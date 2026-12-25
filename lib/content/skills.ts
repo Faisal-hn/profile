@@ -4,6 +4,8 @@ import { contentPath } from "./utils";
 
 export type SkillGroup = {
   category: string;
+  /** Homepage card this group belongs to, e.g. "Backend". */
+  area: string;
   items: string[];
 };
 
@@ -22,12 +24,13 @@ function parseGroups(value: unknown): SkillGroup[] {
       if (!group || typeof group !== "object") {
         return null;
       }
-      const g = group as { category?: unknown; items?: unknown };
+      const g = group as { category?: unknown; area?: unknown; items?: unknown };
       if (typeof g.category !== "string" || !Array.isArray(g.items)) {
         return null;
       }
       return {
         category: g.category,
+        area: typeof g.area === "string" ? g.area : "Backend",
         items: g.items.filter((item): item is string => typeof item === "string"),
       };
     })
@@ -54,6 +57,15 @@ export function getSkillsContent(): SkillsContent {
 
 export function getSkills(): SkillGroup[] {
   return getSkillsContent().groups;
+}
+
+/** Skill groups by area, in the order areas first appear. */
+export function getSkillsByArea(): { area: string; groups: SkillGroup[] }[] {
+  const areas = new Map<string, SkillGroup[]>();
+  for (const group of getSkills()) {
+    areas.set(group.area, [...(areas.get(group.area) ?? []), group]);
+  }
+  return Array.from(areas, ([area, groups]) => ({ area, groups }));
 }
 
 export function getExploring(): string[] {

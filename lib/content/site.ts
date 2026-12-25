@@ -7,8 +7,12 @@ export type Site = {
   name: string;
   role: string;
   currently: string;
+  /** Homepage headline. Words in [brackets] render as a highlighted chip. */
+  headline: string;
+  intro: string;
   tagline: string;
-  bio: string;
+  /** One entry per paragraph. */
+  bio: string[];
   contactBlurb: string;
   email: string;
   location: string;
@@ -29,8 +33,10 @@ export const getSite = cache((): Site => {
     name: requireString(data.name, "name"),
     role: requireString(data.role, "role"),
     currently: requireString(data.currently, "currently"),
+    headline: requireString(data.headline, "headline"),
+    intro: requireString(data.intro, "intro"),
     tagline: requireString(data.tagline, "tagline"),
-    bio: content.trim(),
+    bio: content.trim().split(/\n\s*\n/).filter(Boolean),
     contactBlurb: requireString(data.contactBlurb, "contactBlurb"),
     email: requireString(data.email, "email"),
     location: requireString(data.location, "location"),

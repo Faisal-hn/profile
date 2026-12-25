@@ -9,11 +9,15 @@ export type PostFrontmatter = {
   excerpt: string;
   tags: string[];
   published: boolean;
+  /** Shown as the large card on the homepage, even before it is published. */
+  featured: boolean;
 };
 
 export type PostMeta = PostFrontmatter & {
   slug: string;
   readingTime: string;
+  /** First image in the post, used as its cover. */
+  cover?: { src: string; alt: string };
 };
 
 export type Post = PostMeta & {
@@ -28,6 +32,11 @@ function estimateReadingTime(text: string): string {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.ceil(words / 200));
   return `${minutes} min read`;
+}
+
+function findCover(content: string): PostMeta["cover"] {
+  const match = content.match(/!\[([^\]]*)\]\((\/blog\/[^)\s]+)\)/);
+  return match ? { alt: match[1], src: match[2] } : undefined;
 }
 
 function slugFromFilename(filename: string): string {
@@ -64,7 +73,9 @@ function parsePost(filename: string): Post | null {
     excerpt: data.excerpt,
     tags,
     published: Boolean(data.published),
+    featured: Boolean(data.featured),
     readingTime: estimateReadingTime(content),
+    cover: findCover(content),
     content,
   };
 }
@@ -108,9 +119,29 @@ export function getAllPosts(): PostMeta[] {
         excerpt: post.excerpt,
         tags: post.tags,
         published: post.published,
+        featured: post.featured,
         readingTime: post.readingTime,
+        cover: post.cover,
       }),
     );
+}
+
+/**
+ * Newest post marked `featured: true`. Returned even when unpublished, so the
+ * homepage can announce it; its page still 404s in production until published.
+ */
+export function getFeaturedPost(): PostMeta | null {
+  const dir = getPostsDirectory();
+  if (!fs.existsSync(dir)) {
+    return null;
+  }
+  const featured = fs
+    .readdirSync(dir)
+    .filter(isMarkdownFile)
+    .map(parsePost)
+    .filter((post): post is Post => post !== null && post.featured)
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
+  return featured[0] ?? null;
 }
 
 export function getPostBySlug(slug: string): Post | null {

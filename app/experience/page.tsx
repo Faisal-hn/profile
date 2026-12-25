@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ExperienceEntry } from "@/components/ExperienceEntry";
-import { FadeIn } from "@/components/FadeIn";
+import { Page } from "@/components/ui";
 import { getExperience } from "@/lib/content/experience";
 import { getSite } from "@/lib/content/site";
 
@@ -16,18 +16,15 @@ export default function ExperiencePage() {
   const experience = getExperience();
 
   return (
-    <div>
-      <FadeIn>
-        <h1 className="text-2xl font-semibold tracking-tight">Experience</h1>
-        <p className="mt-2 text-sm text-muted leading-relaxed">
-          Backend work across auth, payments, and data infrastructure.
-        </p>
-        <div className="mt-6">
-          {experience.map((role) => (
-            <ExperienceEntry key={`${role.company}-${role.role}`} role={role} />
-          ))}
-        </div>
-      </FadeIn>
-    </div>
+    <Page
+      title="Experience"
+      intro="Identity, payments, data infrastructure and AI integrations."
+    >
+      <div className="space-y-5">
+        {experience.map((role) => (
+          <ExperienceEntry key={`${role.company}-${role.role}`} role={role} />
+        ))}
+      </div>
+    </Page>
   );
 }

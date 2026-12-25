@@ -2,9 +2,9 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{ts,tsx}",
   ],
   darkMode: "class",
   theme: {
@@ -13,11 +13,20 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
         muted: "var(--muted)",
+        faint: "var(--faint)",
+        card: "var(--card)",
+        art: "var(--art)",
+        chip: "var(--chip)",
+        bar: "var(--bar)",
         border: "var(--border)",
+        strong: "var(--strong)",
         accent: "var(--accent)",
+        good: "var(--good)",
+        bad: "var(--bad)",
+        warn: "var(--warn)",
       },
       fontFamily: {
-        sans: ["var(--font-ibm-plex-sans)", "sans-serif"],
+        sans: ["var(--font-geist-sans)", "sans-serif"],
       },
     },
   },
