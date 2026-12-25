@@ -14,7 +14,7 @@
   h2 { font-size: 12pt; line-height: 1.2; border-bottom: 1px solid #000; margin: 10px 0 4px; }
   .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 5px; }
   .row b { font-size: 10.5pt; }
-  .role { font-style: italic; }
+  .role { font-style: italic; margin-top: 0 !important; }
   ul { padding-left: 17px; }
   li { margin-bottom: 2.5px; }
 </style>
@@ -26,7 +26,8 @@
 
 <h2>Experience</h2>
 <div class="row"><b>Tracxn</b><span>Nov 2023 – Present</span></div>
-<p class="role">Software Engineer</p>
+<div class="row role"><span>Senior Software Engineer</span><span>Nov 2026 – Present</span></div>
+<div class="row role"><span>Software Engineer</span><span>Nov 2023 – Nov 2026</span></div>
 <ul>
   <li>Helped build the <b>MCP</b> authorization flow that connects <b>AI assistants</b> such as Claude and Perplexity to Tracxn's data, including client registration and the move to newer MCP security rules.</li>
   <li>Built a centralized <b>OAuth2</b> authorization server on <b>Java 17</b> and <b>Spring Authorization Server</b> that issues encrypted access and refresh tokens for all microservices, replacing separate login handling in each one.</li>

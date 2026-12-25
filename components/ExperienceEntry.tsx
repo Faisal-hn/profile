@@ -13,6 +13,11 @@ export function ExperienceEntry({ role }: { role: Experience }) {
       <p className="text-muted">
         {role.role}, {role.location}
       </p>
+      {role.promoted && role.previousRole && (
+        <p className="text-[15px] text-faint">
+          Promoted from {role.previousRole} in {role.promoted}
+        </p>
+      )}
       <ul className="mt-5 list-disc space-y-3 pl-5 marker:text-strong">
         {role.bullets.map((bullet) => (
           <li key={bullet}>{bullet}</li>

@@ -13,6 +13,9 @@ export type Experience = {
   company: string;
   location: string;
   role: string;
+  /** Set both when you were promoted at the same company. */
+  promoted?: string;
+  previousRole?: string;
   start: string;
   end: string;
   bullets: string[];
@@ -29,6 +32,8 @@ function parseExperienceFile(fullPath: string): Experience {
     company: requireString(data.company, "company"),
     location: requireString(data.location, "location"),
     role: requireString(data.role, "role"),
+    promoted: optionalString(data.promoted),
+    previousRole: optionalString(data.previousRole),
     start: requireString(data.start, "start"),
     end: requireString(data.end, "end"),
     tech: requireString(data.tech, "tech"),

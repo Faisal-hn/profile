@@ -1,7 +1,9 @@
 ---
 company: Tracxn
 location: Bangalore, India
-role: Software Engineer
+role: Senior Software Engineer
+promoted: November 2026
+previousRole: Software Engineer
 start: November 2023
 end: Present
 summary: "OAuth for AI assistants, enterprise SSO, payments and high-availability databases."
