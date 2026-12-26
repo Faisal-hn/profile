@@ -2,77 +2,79 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Faisal Hassan - Resume</title>
+<title>Faisal Hassan - Senior Software Engineer - Resume</title>
 <style>
-  @page { size: A4; margin: 0.4in 0.5in; }
+  @page { size: A4; margin: 0.38in 0.5in; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font: 10pt/1.27 "Liberation Serif", "Times New Roman", Times, serif; color: #000; }
-  a { color: #000; }
-  h1 { text-align: center; font-size: 20pt; font-weight: 400; line-height: 1.1; text-transform: uppercase; }
-  .contact, .summary { text-align: center; }
-  .contact { margin: 3px 0 5px; }
-  h2 { font-size: 12pt; line-height: 1.2; border-bottom: 1px solid #000; margin: 10px 0 4px; }
+  body { font: 9.2pt/1.24 "Liberation Sans", Arial, Helvetica, sans-serif; color: #000; font-variant-ligatures: none; }
+  a { color: #000; text-decoration: none; }
+  h1 { font-size: 19pt; line-height: 1.1; }
+  .title { font-size: 11pt; font-weight: 700; margin: 2px 0; }
+  .contact { margin: 1px 0; }
+  h2 { font-size: 11pt; line-height: 1.2; border-bottom: 1px solid #000; margin: 9px 0 4px; }
   .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 5px; }
-  .row b { font-size: 10.5pt; }
-  .role { font-style: italic; margin-top: 0 !important; }
-  ul { padding-left: 17px; }
-  li { margin-bottom: 2.5px; }
+  .role { margin-top: 0; }
+  ul { padding-left: 15px; }
+  li { margin-bottom: 2.2px; }
+  .nb { white-space: nowrap; }
+  .skills p { margin-bottom: 1.5px; }
 </style>
 </head>
 <body>
 <h1>Faisal Hassan</h1>
-<p class="contact"><a href="mailto:faisal.hassan1831@gmail.com">faisal.hassan1831@gmail.com</a> | +91-9622954164 | <a href="https://profile-omega-gilt.vercel.app">Portfolio</a> | <a href="https://www.linkedin.com/in/faisal51/">LinkedIn</a> | <a href="https://github.com/faisal-hn">GitHub</a> | <a href="https://leetcode.com/u/Faisal_/">LeetCode</a></p>
-<p class="summary"><b>AI-native software engineer</b> with 3 years at Tracxn, building identity, payments and data infrastructure in Java and Spring Boot. Works with AI agents and MCP servers, and builds with coding agents from an agreed spec to reviewed code.</p>
+<p class="title">Senior Software Engineer | Java Backend | Spring Boot, Microservices, Kafka, AWS</p>
+<p class="contact">Bengaluru, India | +91-9622954164 | <a href="mailto:faisal.hassan1831@gmail.com">faisal.hassan1831@gmail.com</a></p>
+<p class="contact"><a href="https://www.linkedin.com/in/faisal51/">linkedin.com/in/faisal51</a> | <a href="https://github.com/faisal-hn">github.com/faisal-hn</a> | <a href="https://profile-omega-gilt.vercel.app">profile-omega-gilt.vercel.app</a></p>
+
+<h2>Summary</h2>
+<p>Java backend engineer with 3 years at Tracxn, promoted to Senior Software Engineer in November 2026. Cut payment API latency from 15s to 2s, led a MySQL migration to ~99.9% availability, and delivered single sign-on for 12+ identity providers. Connects AI assistants to production data through the Model Context Protocol (MCP) and ships with AI coding agents, agreed specs, automated tests and code review.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+<p><b>Languages:</b> Java 17, SQL, Python, JavaScript, TypeScript</p>
+<p><b>Backend:</b> Spring Boot, Spring Security, Spring Authorization Server, Spring Data JPA, Hibernate, REST APIs, Microservices</p>
+<p><b>Data and messaging:</b> MySQL, Percona XtraDB Cluster, ProxySQL, Redis, Apache Kafka, PostgreSQL, MongoDB</p>
+<p><b>Identity and security:</b> OAuth2, OpenID Connect (OIDC), SAML, SSO, JWT, PKCE, WebAuthn, RBAC</p>
+<p><b>AI engineering:</b> Model Context Protocol (MCP), LLM agents, LangGraph, FastMCP, evaluations, prompt-injection defense, Claude Code, Cursor</p>
+<p><b>Architecture:</b> Distributed systems, event-driven architecture, high availability, caching, idempotency, performance tuning</p>
+<p><b>Tools:</b> AWS, Docker, Linux, Git, Maven, JUnit, Mockito, k6 load testing, GitHub Actions (CI/CD), Postman</p>
+</div>
 
 <h2>Experience</h2>
-<div class="row"><b>Tracxn</b><span>Nov 2023 – Present</span></div>
-<div class="row role"><span>Senior Software Engineer</span><span>Nov 2026 – Present</span></div>
-<div class="row role"><span>Software Engineer</span><span>Nov 2023 – Nov 2026</span></div>
+<div class="row"><b>Tracxn, Bengaluru, India</b><span>Nov 2023 – Present</span></div>
+<div class="row role"><b>Senior Software Engineer</b><span>Nov 2026 – Present</span></div>
 <ul>
-  <li>Helped build the <b>MCP</b> authorization flow that connects <b>AI assistants</b> such as Claude and Perplexity to Tracxn's data, including client registration and the move to newer MCP security rules.</li>
-  <li>Built a centralized <b>OAuth2</b> authorization server on <b>Java 17</b> and <b>Spring Authorization Server</b> that issues encrypted access and refresh tokens for all microservices, replacing separate login handling in each one.</li>
-  <li>Integrated single sign-on with <b>12+</b> identity providers, including Google, Microsoft, Okta, Entra ID and PingOne, over <b>OIDC</b> and <b>SAML</b>, reducing enterprise onboarding friction by ~<b>25%</b>.</li>
-  <li>Designed a configurable authentication framework with password, email OTP, two-factor, <b>WebAuthn</b> passkeys and enterprise SSO, so accounts can set login policies at user and group level.</li>
-  <li>Built an authorization and entitlement layer backed by <b>Redis</b> caching, cutting repeated database lookups on platform-wide API access checks.</li>
-  <li>Eliminated post-deploy cold starts that slowed APIs to ~<b>30s</b>, and cut load on a 2-core auth instance from ~<b>80 to ~3</b>, by warming database and <b>Kafka</b> pools and removing lock contention.</li>
-  <li>Built a <b>Stripe</b> and <b>Razorpay</b> payment platform with automated reconciliation jobs, reducing payment errors by ~<b>98%</b>.</li>
-  <li>Reduced payment API latency from <b>15s to 2s</b> and database load by ~<b>70%</b> through query and fetch-strategy tuning.</li>
-  <li>Led the migration from a single MySQL server to a <b>3-node Percona XtraDB Cluster</b> behind <b>ProxySQL</b>, reaching ~<b>99.9%</b> availability with horizontal read scaling.</li>
-  <li>Automated tax-compliant invoicing through <b>Zoho</b> and <b>Kafka</b>, with idempotency guards that prevent duplicate invoices.</li>
+  <li>Developing OAuth2 client registration and user consent for Tracxn's MCP servers across 5 connection types, so AI clients such as Claude and ChatGPT can connect securely with PKCE.</li>
+  <li>Own features end to end with Claude Code in a 5-step workflow of intent, spec, plan, build and review, with tests run before release.</li>
+</ul>
+<div class="row role"><b>Software Engineer</b><span>Nov 2023 – Nov 2026</span></div>
+<ul>
+  <li>Reduced payment API latency from 15s to 2s and database load by ~70% through query optimization and JPA <span class="nb">fetch-strategy</span> tuning.</li>
+  <li>Led the migration from a single MySQL server to a 3-node Percona XtraDB Cluster behind ProxySQL, reaching ~99.9% availability with horizontal read scaling.</li>
+  <li>Engineered a centralized OAuth2 authorization server with Java 17 and Spring Authorization Server that issues encrypted access and refresh tokens for all microservices, replacing separate login handling in each one.</li>
+  <li>Integrated single sign-on (SSO) with 12+ identity providers, including Google, Microsoft Entra ID, Okta and PingOne, over OIDC and SAML, reducing enterprise onboarding friction by ~25%.</li>
+  <li>Built a Stripe and Razorpay payment platform with automated reconciliation jobs, cutting payment errors by ~98%.</li>
+  <li>Eliminated post-deploy cold starts that slowed APIs to ~30s, and lowered system load on a 2-core authentication instance from ~80 to ~3, by warming database and Kafka connection pools and removing lock contention.</li>
+  <li>Designed a configurable authentication framework with 6 login methods, including password, email OTP, WebAuthn passkeys and enterprise SSO, with login policies set per user and group.</li>
+  <li>Connected Perplexity to Tracxn's data through MCP and OAuth2, and upgraded the authorization flow to newer MCP security rules.</li>
+  <li>Implemented an authorization and entitlement layer backed by Redis caching, removing repeated database lookups from platform-wide API access checks.</li>
+  <li>Automated tax-compliant invoicing with an event-driven Kafka and Zoho workflow, using idempotency guards to prevent duplicate invoices.</li>
 </ul>
 <div class="row"><b>Buyume</b><span>Mar 2023 – Oct 2023</span></div>
-<p class="role">Software Engineer Intern</p>
+<div class="row role"><b>Software Engineer Intern</b></div>
 <ul>
-  <li>Developed <b>REST APIs</b> in <b>Node.js</b>, <b>Express</b> and <b>MongoDB</b> for CRM and mobile products used by millions of people.</li>
-  <li>Improved API response times by ~<b>30%</b> through MongoDB query optimization and indexing on high-traffic endpoints.</li>
-  <li>Designed a user engagement scoring system behind personalized recommendations, raising retention by ~<b>20%</b>.</li>
+  <li>Developed REST APIs in Node.js, Express and MongoDB for CRM and mobile products used by millions of people, and improved response times by ~30% through query optimization and indexing.</li>
+  <li>Created a user engagement scoring system behind personalized recommendations, raising retention by ~20%.</li>
 </ul>
 
 <h2>Projects</h2>
 <ul>
-  <li><b><a href="https://github.com/Faisal-hn/vaultpilot">VaultPilot</a></b> (Python, FastMCP): <b>MCP server</b> that lets Claude and Cursor search and write Obsidian notes, with restricted file access, secret removal and an audit log.</li>
-  <li><b>UnderCover</b> (Python, LangGraph, MCP, FastAPI, React): insurance claims <b>agent</b>, extended from an existing open codebase, with a focus on human sign-off, evaluations and <b>prompt-injection</b> defence.</li>
-  <li><b>Accountable</b> (FastAPI, React, TypeScript, Playwright): sales CRM I specified and directed <b>coding agents</b> to build in phases, protected by 147 automated tests, CI and secret scanning.</li>
-  <li><b><a href="https://github.com/Faisal-hn/olx-clone">MarketPlaceX</a></b> (React, Node.js, Express, MongoDB): classifieds marketplace with listings, search and a REST API.</li>
-</ul>
-
-<h2>Skills</h2>
-<ul>
-  <li><b>AI engineering:</b> MCP, FastMCP, LangGraph, human approval, evaluations, prompt-injection checks, Claude Code, Cursor</li>
-  <li><b>Languages:</b> Java, JavaScript, SQL, Python, TypeScript</li>
-  <li><b>Frameworks:</b> Spring Boot, Spring Security, Spring Authorization Server, Node.js, Express, FastAPI, React</li>
-  <li><b>Databases and messaging:</b> MySQL, Percona XtraDB Cluster, ProxySQL, Redis, MongoDB, Kafka</li>
-  <li><b>Identity and architecture:</b> OAuth2, OIDC, SAML, JWT, WebAuthn, RBAC, REST APIs, microservices, event-driven</li>
-  <li><b>Tools and platforms:</b> AWS, Docker, Linux, Git, GitHub Actions, Playwright, Postman</li>
-</ul>
-
-<h2>Writing</h2>
-<ul>
-  <li><b><a href="https://profile-omega-gilt.vercel.app/blog/when-ai-writes-the-code">When AI Writes the Code, What Is the SDLC For?</a></b> How the AI-native development lifecycle works, and where a person still has to decide.</li>
+  <li><b>VaultPilot</b> (Python, FastMCP), <a href="https://github.com/Faisal-hn/vaultpilot">github.com/Faisal-hn/vaultpilot</a>: MCP server with 11 tools that lets Claude and Cursor search and write Obsidian notes, with restricted file access, secret removal and an audit log.</li>
+  <li><b>UnderCover</b> (Python, LangGraph, MCP, FastAPI, PostgreSQL, React): LLM agent for insurance claims, extended from an existing open codebase, with a focus on human approval, evaluations and prompt-injection defense.</li>
+  <li><b>Accountable</b> (FastAPI, React, TypeScript, Playwright): sales CRM I specified and directed coding agents to build in phases, protected by 147 automated tests, CI and secret scanning.</li>
 </ul>
 
 <h2>Education</h2>
-<div class="row"><b>Shri Mata Vaishno Devi University</b><span>Jul 2019 – Jul 2023</span></div>
-<div class="row" style="margin-top:0"><span>B.Tech in Computer Science, CGPA: 7.65</span><span>Jammu &amp; Kashmir</span></div>
+<div class="row"><span><b>B.Tech in Computer Science</b>, Shri Mata Vaishno Devi University</span><span>Jul 2019 – Jul 2023</span></div>
 </body>
 </html>
